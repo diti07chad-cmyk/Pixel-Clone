@@ -1,14 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Star, Moon, Sun, ArrowRight, Sparkles, Mail, Facebook, Instagram, Twitter, MoveRight } from "lucide-react";
+import { Star, Moon, Sun, ArrowRight, Sparkles, Mail, Facebook, Instagram, Twitter, MoveRight, ChevronRight, Play } from "lucide-react";
 import { Link } from "wouter";
 
 // Assets
-import heroBg from "@assets/generated_images/top_down_view_of_tarot_cards_and_crystals_on_silk.png";
+import heroBg from "@assets/generated_images/top_down_mystic_table_with_hand_holding_card.png";
 import fortuneTeller from "@assets/generated_images/portrait_of_a_mystic_woman_with_crystal_ball.png";
 import tarotFan from "@assets/generated_images/fan_of_vintage_tarot_cards.png";
 import zodiacBg from "@assets/generated_images/gold_zodiac_wheel_on_textured_paper.png";
 import crystals from "@assets/generated_images/collection_of_healing_crystals.png";
+import forestPath from "@assets/generated_images/green_forest_path_with_mystic_light.png";
+import crystalGrid from "@assets/generated_images/crystals_on_geometry_grid_cloth.png";
+import handsShuffling from "@assets/generated_images/close_up_hands_shuffling_tarot_cards.png";
+import zodiacChart from "@assets/generated_images/zodiac_chart_and_candle.png";
+import sageBundle from "@assets/generated_images/sage_bundle_and_crystals.png";
+
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -26,22 +32,22 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"}`}>
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-8"}`}>
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <div className="text-2xl font-serif font-bold tracking-widest text-primary-foreground mix-blend-difference">
+        <div className="text-3xl font-serif font-bold tracking-widest text-primary-foreground mix-blend-difference z-20">
           TAROT.
         </div>
         
-        <div className="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide mix-blend-difference text-primary-foreground">
-          <a href="#" className="hover:text-primary transition-colors">HOME</a>
-          <a href="#" className="hover:text-primary transition-colors">PAGES</a>
-          <a href="#" className="hover:text-primary transition-colors">BLOG</a>
-          <a href="#" className="hover:text-primary transition-colors">SHOP</a>
-          <a href="#" className="hover:text-primary transition-colors">CONTACT</a>
+        <div className="hidden md:flex items-center gap-10 font-medium text-xs tracking-[0.15em] uppercase text-primary-foreground mix-blend-difference z-20">
+          <a href="#" className="hover:text-primary transition-colors">Home</a>
+          <a href="#" className="hover:text-primary transition-colors">Pages</a>
+          <a href="#" className="hover:text-primary transition-colors">Blog</a>
+          <a href="#" className="hover:text-primary transition-colors">Shop</a>
+          <a href="#" className="hover:text-primary transition-colors">Contact</a>
         </div>
 
-        <Button variant="outline" className="hidden md:flex rounded-full px-6 border-primary text-primary hover:bg-primary hover:text-white transition-all">
-          BOOK NOW
+        <Button variant="outline" className="hidden md:flex rounded-full px-8 py-6 border-primary text-primary hover:bg-primary hover:text-white transition-all text-xs tracking-widest font-bold z-20 uppercase bg-transparent">
+          Book Now
         </Button>
       </div>
     </nav>
@@ -50,62 +56,92 @@ const Navbar = () => {
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-background">
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-cover bg-center opacity-80" style={{ backgroundImage: `url(${heroBg})` }} />
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-r from-background to-transparent" />
+    <section className="relative h-screen overflow-hidden bg-[#F9F7F2]">
+      {/* Background Image - Full Cover but positioned to match screenshot */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center z-0" 
+        style={{ backgroundImage: `url(${heroBg})` }} 
+      />
+      <div className="absolute inset-0 bg-white/20 z-0 mix-blend-soft-light" />
       
-      <div className="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-center">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-xl"
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1 }}
+          className="max-w-2xl mt-20"
         >
-          <div className="flex items-center gap-2 text-primary font-medium tracking-widest mb-4">
-            <span className="h-[1px] w-8 bg-primary"></span>
-            <span>ASTROLOGY REVEALED</span>
+          <div className="flex items-center gap-4 text-primary font-bold tracking-[0.2em] text-xs mb-8 uppercase">
+            <span className="h-[1px] w-12 bg-primary"></span>
+            <span>Astrology Revealed</span>
           </div>
-          <h1 className="text-6xl md:text-8xl font-serif font-thin leading-tight mb-6 text-foreground">
+          
+          <h1 className="text-7xl md:text-9xl font-serif leading-[0.9] mb-10 text-foreground">
             Discover <br />
-            <span className="italic font-normal ml-8">Future</span>
+            <span className="font-[Playfair_Display] italic font-normal text-8xl md:text-[10rem] ml-16 text-foreground/90 block -mt-4">Future</span>
           </h1>
-          <p className="text-muted-foreground leading-relaxed mb-8 max-w-md">
+          
+          <p className="text-muted-foreground leading-loose mb-12 max-w-md text-sm tracking-wide">
             Unveil the secrets of the cosmos and find your path through the stars. Ancient wisdom for modern guidance.
           </p>
-          <Button size="lg" className="rounded-none bg-primary hover:bg-primary/90 text-white px-8 h-14 tracking-widest text-xs font-bold">
-            GET STARTED <ArrowRight className="ml-2 w-4 h-4" />
+          
+          <Button size="lg" className="rounded-none bg-[#1a1a1a] hover:bg-[#333] text-white px-10 py-7 tracking-[0.2em] text-xs font-bold uppercase transition-all duration-300">
+            Get Started <ArrowRight className="ml-3 w-4 h-4" />
           </Button>
         </motion.div>
       </div>
       
-      {/* Decorative Circle */}
-      <motion.div 
-        animate={{ rotate: 360 }}
-        transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
-        className="absolute -left-20 -bottom-20 w-96 h-96 border-[1px] border-primary/20 rounded-full border-dashed pointer-events-none"
-      />
+      {/* Decorative overlaid circle */}
+      <div className="absolute top-1/2 right-20 -translate-y-1/2 w-[600px] h-[600px] border-[1px] border-white/40 rounded-full pointer-events-none hidden lg:block" />
+      <div className="absolute top-1/2 right-20 -translate-y-1/2 w-[450px] h-[450px] border-[1px] border-white/30 rounded-full pointer-events-none hidden lg:block" />
     </section>
   );
 };
 
 const ServicesIntro = () => {
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-6 text-center max-w-3xl">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 flex justify-center"
-        >
-          <div className="w-20 h-20 rounded-full border border-primary/30 flex items-center justify-center">
-            <Moon className="w-8 h-8 text-primary" />
-          </div>
-        </motion.div>
-        <h2 className="text-4xl md:text-5xl font-serif mb-6">Expert Fortune Telling <br/><span className="italic text-primary">Restore Balance</span> & Well Being</h2>
-        <p className="text-muted-foreground">
-          42+ Years of experience in guiding souls through the mystic arts.
-        </p>
+    <section className="py-32 bg-white relative">
+      <div className="container mx-auto px-6">
+        <div className="grid md:grid-cols-12 gap-12 items-center">
+           {/* Left Circular Badge */}
+           <div className="md:col-span-3 flex justify-center md:justify-end">
+              <div className="relative w-40 h-40 rounded-full border border-gray-200 flex items-center justify-center p-2">
+                 <div className="absolute top-0 right-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Star className="w-4 h-4 text-primary" fill="currentColor" />
+                 </div>
+                 <div className="text-center">
+                    <span className="block text-4xl font-serif font-bold text-foreground">42<span className="text-lg align-top">+</span></span>
+                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1 block">Years Exp.</span>
+                 </div>
+                 <img src={handsShuffling} className="absolute inset-0 w-full h-full object-cover rounded-full opacity-10 mix-blend-multiply" />
+              </div>
+           </div>
+
+           {/* Center Text */}
+           <div className="md:col-span-6 text-center">
+              <h2 className="text-4xl md:text-5xl font-serif leading-tight">
+                Expert Fortune Telling <br/>
+                <span className="italic text-primary font-[Playfair_Display]">Restore Balance</span> <br/>
+                & Well Being
+              </h2>
+              <div className="mt-6 flex justify-center">
+                 <div className="w-12 h-8 relative">
+                   {/* Kiss mark simplified */}
+                   <svg viewBox="0 0 100 60" className="w-full h-full text-destructive/40 fill-current">
+                      <path d="M10,30 Q30,10 50,30 Q70,50 90,30 Q70,60 50,40 Q30,60 10,30" />
+                   </svg>
+                 </div>
+              </div>
+           </div>
+           
+           {/* Right Description */}
+           <div className="md:col-span-3">
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                 We guide you through the mystical journey of life, offering clarity and peace through ancient practices.
+              </p>
+              <div className="mt-4 text-2xl font-serif italic text-primary">50$</div>
+           </div>
+        </div>
       </div>
     </section>
   );
@@ -113,51 +149,58 @@ const ServicesIntro = () => {
 
 const FeatureSection = () => {
   return (
-    <section className="py-20 overflow-hidden">
+    <section className="py-24 bg-[#FCFBF9] overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-20 items-center">
+          {/* Text Content */}
           <motion.div 
-             initial={{ opacity: 0, x: -50 }}
-             whileInView={{ opacity: 1, x: 0 }}
+             initial={{ opacity: 0, y: 30 }}
+             whileInView={{ opacity: 1, y: 0 }}
              transition={{ duration: 0.8 }}
-             className="order-2 md:order-1 relative"
+             className="relative z-10"
           >
-             <h3 className="text-sm font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">True Destiny</h3>
-             <h2 className="text-5xl font-serif leading-tight mb-6">Sparkling Guided <br/> By the Stars</h2>
-             <p className="text-muted-foreground leading-relaxed mb-8">
-               Our celestial guidance system helps you navigate the complex tapestry of life. 
-               Whether you seek love, career advice, or spiritual growth, the stars have a message for you.
-             </p>
-             <div className="flex items-center gap-4">
-                <Button variant="link" className="p-0 h-auto text-primary font-serif italic text-lg hover:no-underline hover:text-primary/80">
-                  Read More <MoveRight className="ml-2 w-4 h-4" />
-                </Button>
+             <div className="flex items-center gap-4 mb-6">
+                <span className="uppercase text-[10px] tracking-[0.2em] font-bold text-muted-foreground">True Destiny</span>
              </div>
              
-             {/* Floating text box */}
-             <motion.div 
-                whileHover={{ y: -5 }}
-                className="absolute -right-10 bottom-10 bg-white p-8 shadow-xl max-w-xs z-20 hidden md:block"
-             >
-                <div className="text-4xl font-serif text-primary mb-2">50+</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">Years of Experience</div>
-             </motion.div>
+             <h2 className="text-5xl md:text-6xl font-serif leading-[1.1] mb-8">
+               Sparkling Guided <br/>
+               <span className="italic font-light text-muted-foreground/80">By the Stars</span>
+             </h2>
+             
+             <p className="text-muted-foreground leading-loose text-sm mb-10 max-w-md">
+               Our celestial guidance system helps you navigate the complex tapestry of life. 
+               Whether you seek love, career advice, or spiritual growth.
+             </p>
+             
+             <Button variant="link" className="p-0 h-auto text-primary font-serif italic text-lg hover:no-underline group">
+               Read More <MoveRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-2" />
+             </Button>
           </motion.div>
           
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="order-1 md:order-2 relative"
-          >
-            <div className="aspect-[4/5] relative overflow-hidden">
-              <img src={fortuneTeller} alt="Fortune Teller" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-            </div>
-            {/* Small image overlay */}
-            <div className="absolute -bottom-10 -left-10 w-40 h-40 border-8 border-background overflow-hidden shadow-lg hidden md:block">
-               <img src={crystals} alt="Crystals" className="w-full h-full object-cover" />
-            </div>
-          </motion.div>
+          {/* Image Composition */}
+          <div className="relative">
+             <div className="relative z-0">
+               <img src={fortuneTeller} alt="Fortune Teller" className="w-full h-[600px] object-cover grayscale-[20%]" />
+             </div>
+             
+             {/* White Box Overlay */}
+             <div className="absolute -bottom-16 -left-16 bg-white p-10 max-w-xs shadow-none border border-gray-100 z-10 hidden md:block">
+                <h4 className="font-serif text-2xl mb-4 italic">Crystal Ball</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed mb-6">
+                  Gaze into the future with our master seeress.
+                </p>
+                <div className="flex gap-2">
+                  <div className="w-10 h-10 bg-gray-100 rounded-full" />
+                   <div className="w-10 h-10 bg-gray-100 rounded-full" />
+                </div>
+             </div>
+             
+             {/* Small arc image */}
+             <div className="absolute top-10 -right-10 w-48 h-64 overflow-hidden rounded-t-full border-4 border-white shadow-xl hidden md:block">
+                <img src={handsShuffling} className="w-full h-full object-cover" />
+             </div>
+          </div>
         </div>
       </div>
     </section>
@@ -166,26 +209,20 @@ const FeatureSection = () => {
 
 const TarotFanSection = () => {
   return (
-    <section className="py-32 relative flex flex-col items-center justify-center text-center overflow-hidden">
-      <div className="absolute inset-0 bg-secondary/20 -z-10" />
+    <section className="py-40 relative flex flex-col items-center justify-center text-center overflow-hidden bg-white">
+      {/* Giant Watermark Text */}
+      <h2 className="text-[12rem] md:text-[16rem] leading-none font-serif text-[#F5F5F0] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none z-0 select-none">
+        Card Reading
+      </h2>
+      
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-           initial={{ opacity: 0, y: 20 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-6xl md:text-9xl font-serif text-primary/10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none z-0">
-            Card Reading
-          </h2>
-          
-          <div className="relative z-10">
-            <img src={tarotFan} alt="Tarot Cards" className="mx-auto w-full max-w-3xl mb-12 drop-shadow-2xl" />
-          </div>
-          
-          <p className="max-w-xl mx-auto text-lg font-serif italic text-muted-foreground relative z-10">
-            "Your stars are not just in the sky, they are within you waiting to guide your journey."
-          </p>
-        </motion.div>
+        <div className="mb-16">
+           <img src={tarotFan} alt="Tarot Cards" className="mx-auto w-full max-w-4xl drop-shadow-xl" />
+        </div>
+        
+        <p className="max-w-xl mx-auto text-lg font-serif italic text-gray-500 tracking-wide">
+          "Your stars are not just in the sky, they are within you <br/> waiting to guide your journey."
+        </p>
       </div>
     </section>
   );
@@ -193,27 +230,26 @@ const TarotFanSection = () => {
 
 const ParallaxSection = () => {
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 2000], [0, -300]);
+  const y = useTransform(scrollY, [1000, 3000], [0, -200]);
 
   return (
-    <section className="h-[60vh] relative flex items-center justify-center overflow-hidden bg-black">
+    <section className="relative h-[80vh] flex items-center overflow-hidden">
       <motion.div 
-        style={{ y, backgroundImage: `url(${zodiacBg})` }}
-        className="absolute inset-0 bg-cover bg-center opacity-60"
+        style={{ y, backgroundImage: `url(${handsShuffling})` }}
+        className="absolute inset-0 bg-cover bg-center z-0 scale-110"
       />
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/30 z-0" />
       
-      <div className="relative z-10 text-center text-white px-6">
-        <motion.h2 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          className="text-5xl md:text-7xl font-serif mb-6"
-        >
-          Navigate Your Destiny
-        </motion.h2>
-        <Button className="bg-transparent border border-white hover:bg-white hover:text-black rounded-full px-8 py-6 text-sm tracking-widest">
-          VIEW SERVICES
-        </Button>
+      <div className="container mx-auto px-6 relative z-10 text-white">
+        <h2 className="text-6xl md:text-8xl font-serif mb-8 max-w-4xl leading-tight">
+          Navigate Your <br/> <span className="italic font-light">Destiny</span>
+        </h2>
+        
+        <div className="flex gap-4 text-xs font-bold tracking-widest uppercase mt-12">
+           <span className="px-6 py-3 border border-white/30 backdrop-blur-sm">Horoscope</span>
+           <span className="px-6 py-3 border border-white/30 backdrop-blur-sm">Constellations</span>
+           <span className="px-6 py-3 border border-white/30 backdrop-blur-sm">Planets</span>
+        </div>
       </div>
     </section>
   );
@@ -221,29 +257,50 @@ const ParallaxSection = () => {
 
 const ContactSection = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16">
-          <div className="bg-white p-12 shadow-sm border border-primary/10">
-            <h3 className="text-xs font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">Subscribtion</h3>
-            <h2 className="text-4xl font-serif mb-8">Let's Stay in Touch</h2>
-            <form className="space-y-6">
-               <Input placeholder="Your Name" className="border-0 border-b border-primary/20 rounded-none px-0 py-4 focus-visible:ring-0 focus-visible:border-primary bg-transparent" />
-               <Input placeholder="Your Email" type="email" className="border-0 border-b border-primary/20 rounded-none px-0 py-4 focus-visible:ring-0 focus-visible:border-primary bg-transparent" />
-               <Button className="w-full bg-primary hover:bg-primary/90 text-white mt-4 rounded-none h-12">SUBSCRIBE</Button>
-            </form>
+        <div className="grid md:grid-cols-2 gap-20">
+          {/* Left Form Card */}
+          <div className="bg-[#F9F7F2] p-12 relative">
+             {/* Decorative small image pinned */}
+             <div className="absolute -top-6 -left-6 w-24 h-32 bg-white p-2 shadow-sm rotate-[-6deg] z-10">
+                <img src={zodiacChart} className="w-full h-full object-cover grayscale" />
+             </div>
+             
+             <h3 className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground mb-6 uppercase">Subscription</h3>
+             <h2 className="text-4xl font-serif mb-2">Let's Stay in Touch</h2>
+             <p className="text-xs text-muted-foreground mb-10">Subscribe to get the latest cosmic updates.</p>
+             
+             <form className="space-y-8">
+               <Input placeholder="Your Name" className="border-0 border-b border-gray-300 rounded-none px-0 py-2 focus-visible:ring-0 focus-visible:border-primary bg-transparent text-sm placeholder:text-gray-400 font-serif italic" />
+               <Input placeholder="Your Email" type="email" className="border-0 border-b border-gray-300 rounded-none px-0 py-2 focus-visible:ring-0 focus-visible:border-primary bg-transparent text-sm placeholder:text-gray-400 font-serif italic" />
+               
+               <Button className="w-full bg-transparent border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white mt-8 rounded-none h-12 text-xs tracking-[0.2em] font-bold uppercase transition-all">
+                  Subscribe
+               </Button>
+             </form>
           </div>
           
-          <div>
-            <h2 className="text-4xl font-serif mb-12">Discover your Destiny <br/> with Horoscope</h2>
+          {/* Right Horoscope List */}
+          <div className="pt-8">
+            <div className="flex justify-between items-end mb-12">
+               <h2 className="text-4xl font-serif leading-tight">Discover your Destiny <br/> with <span className="italic text-muted-foreground">Horoscope</span></h2>
+               <div className="w-16 h-16 rounded-full overflow-hidden border border-gray-100">
+                  <img src={zodiacBg} className="w-full h-full object-cover" />
+               </div>
+            </div>
+            
             <Accordion type="single" collapsible className="w-full">
               {["Aries", "Taurus", "Gemini", "Cancer", "Leo"].map((sign, i) => (
-                <AccordionItem key={sign} value={`item-${i}`} className="border-b-primary/10">
-                  <AccordionTrigger className="hover:text-primary font-serif text-xl py-6 hover:no-underline">
-                    {sign} Readings
+                <AccordionItem key={sign} value={`item-${i}`} className="border-b-gray-100">
+                  <AccordionTrigger className="hover:text-primary font-serif text-lg py-5 hover:no-underline font-normal group">
+                    <span className="flex items-center gap-4">
+                       <span className="text-xs font-sans text-gray-300 group-hover:text-primary/50 transition-colors">0{i+1}</span>
+                       {sign}
+                    </span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
-                    Daily prediction for {sign}. Discover what the stars have aligned for you today regarding love, career, and health.
+                  <AccordionContent className="text-muted-foreground leading-relaxed pl-8">
+                    Daily prediction for {sign}. Discover what the stars have aligned for you today.
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -255,55 +312,234 @@ const ContactSection = () => {
   );
 };
 
-const BottomBanner = () => {
+const GuidedByStarsSection = () => {
   return (
-    <section className="py-32 bg-white flex flex-col items-center justify-center text-center">
-      <div className="w-16 h-16 mb-8 relative">
-        <Sparkles className="w-full h-full text-primary opacity-50 absolute top-0 left-0 animate-pulse" />
-        <Star className="w-8 h-8 text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-      </div>
-      <h2 className="text-5xl md:text-7xl font-serif mb-6 text-foreground">Guided by <span className="italic font-light">the Stars</span></h2>
-    </section>
+     <section className="py-24 bg-white text-center">
+        <div className="container mx-auto px-6 mb-16">
+           <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="text-left">
+                 <h3 className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">About Us</h3>
+                 <h2 className="text-5xl font-serif mb-6">Expert Fortune <br/> Telling</h2>
+                 <p className="text-muted-foreground text-sm leading-loose max-w-md">
+                    Connect with the universe's energy. Our experienced guides help you interpret the signs and symbols that shape your path.
+                 </p>
+                 <Button variant="link" className="p-0 h-auto text-primary font-serif italic text-lg hover:no-underline mt-6">
+                  Read More <MoveRight className="ml-2 w-4 h-4" />
+                </Button>
+              </div>
+              
+              <div className="flex gap-4">
+                 <div className="flex-1 mt-12">
+                    <img src={handsShuffling} className="w-full h-64 object-cover grayscale-[30%]" />
+                 </div>
+                 <div className="flex-1 w-32 relative">
+                    <div className="absolute inset-0 bg-gray-100 -z-10 translate-x-4 translate-y-4" />
+                    <img src={sageBundle} className="w-full h-80 object-cover rounded-t-full" />
+                 </div>
+              </div>
+           </div>
+        </div>
+
+        <div className="relative py-20 overflow-hidden">
+           <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+              <img src={zodiacBg} className="w-[120%] max-w-none animate-[spin_120s_linear_infinite]" />
+           </div>
+           <h2 className="text-6xl md:text-8xl font-serif relative z-10 mix-blend-multiply text-gray-800">
+              Guided by <span className="italic font-light font-[Playfair_Display]">the Stars</span>
+           </h2>
+        </div>
+     </section>
   );
+};
+
+const DiscoverPathSection = () => {
+   return (
+      <section className="h-[60vh] relative flex items-center justify-center bg-fixed bg-cover bg-center" style={{ backgroundImage: `url(${forestPath})` }}>
+         <div className="absolute inset-0 bg-black/20" />
+         <div className="relative z-10 text-white text-center">
+             <h2 className="text-5xl md:text-7xl font-serif italic tracking-wide">Discover Your Path</h2>
+         </div>
+      </section>
+   );
+};
+
+const CosmicClaritySection = () => {
+   return (
+      <section className="py-24 bg-white">
+         <div className="container mx-auto px-6">
+            <div className="relative">
+               {/* Background Glow */}
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-full bg-gradient-to-r from-gray-100 to-transparent opacity-50 blur-3xl rounded-full -z-10" />
+               
+               <div className="grid md:grid-cols-12 gap-12 items-center">
+                  <div className="md:col-span-7 relative">
+                     <img src={fortuneTeller} className="w-full h-[500px] object-cover object-top grayscale-[10%]" />
+                     <div className="absolute bottom-10 left-10 text-white">
+                        <h2 className="text-4xl font-serif drop-shadow-md">Cosmic <br/> Clarity Awaits</h2>
+                     </div>
+                  </div>
+                  
+                  <div className="md:col-span-5 space-y-12 pl-8">
+                     <div className="flex items-baseline gap-6 border-b border-gray-100 pb-8">
+                        <span className="text-5xl font-serif text-gray-900">+ 15</span>
+                        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                           Years of <br/> Experience
+                        </div>
+                        <img src={crystals} className="w-12 h-12 rounded-full object-cover ml-auto opacity-50" />
+                     </div>
+                     
+                     <div className="flex items-baseline gap-6 border-b border-gray-100 pb-8">
+                        <span className="text-5xl font-serif text-gray-900">+ 271</span>
+                        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                           Happy <br/> Clients
+                        </div>
+                        <img src={zodiacChart} className="w-12 h-12 rounded-full object-cover ml-auto opacity-50" />
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+   );
+};
+
+const PricingTableSection = () => {
+   return (
+      <section className="py-24 bg-[#F9F7F2]">
+         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+               <h2 className="text-4xl font-serif mb-6 leading-tight">Sow Seeds of <br/> Compassion in <br/> our Center</h2>
+            </div>
+            
+            <div className="space-y-4">
+               {[
+                  { name: "Tarot Reading", price: "$ 45.00" },
+                  { name: "Crystal Healing", price: "$ 75.00" },
+                  { name: "Energy Cleanse", price: "$ 30.00" }
+               ].map((item, i) => (
+                  <div key={i} className="flex justify-between items-center border-b border-gray-200 py-4 group hover:pl-4 transition-all duration-300 cursor-pointer">
+                     <span className="font-serif text-lg text-gray-600 group-hover:text-primary">{item.name}</span>
+                     <span className="font-serif text-lg font-bold">{item.price}</span>
+                  </div>
+               ))}
+            </div>
+         </div>
+      </section>
+   );
+};
+
+const CrystalGridSection = () => {
+   return (
+      <section className="py-24 bg-white text-center">
+         <div className="container mx-auto px-6">
+            <div className="relative mb-16">
+               <img src={crystalGrid} className="w-full h-[400px] object-cover" />
+               <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="bg-white/90 backdrop-blur px-8 py-4">
+                     <h3 className="text-2xl font-serif text-gray-800">Our Crystal Collection</h3>
+                  </div>
+               </div>
+            </div>
+            
+            <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+               <div className="text-center">
+                  <div className="w-16 h-16 mx-auto border border-gray-200 rounded-full flex items-center justify-center mb-4 hover:border-primary transition-colors cursor-pointer">
+                     <Sparkles className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <h4 className="font-serif text-sm">Crystal Healing</h4>
+               </div>
+               <div className="text-center">
+                  <div className="w-16 h-16 mx-auto border border-gray-200 rounded-full flex items-center justify-center mb-4 hover:border-primary transition-colors cursor-pointer">
+                     <Sun className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <h4 className="font-serif text-sm">Sun Gazing</h4>
+               </div>
+               <div className="text-center">
+                  <div className="w-16 h-16 mx-auto border border-gray-200 rounded-full flex items-center justify-center mb-4 hover:border-primary transition-colors cursor-pointer">
+                     <Moon className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <h4 className="font-serif text-sm">Moon Rituals</h4>
+               </div>
+            </div>
+         </div>
+      </section>
+   );
+};
+
+const BlogSection = () => {
+   return (
+      <section className="py-24 bg-white border-t border-gray-100">
+         <div className="container mx-auto px-6">
+            <div className="flex justify-between items-end mb-12">
+               <h2 className="text-4xl font-serif">Stay Updated on <br/> Cosmic Events</h2>
+               <div className="hidden md:block text-xs uppercase tracking-widest text-muted-foreground max-w-xs text-right">
+                  Read our latest articles and insights about the movements of the planets.
+               </div>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-8">
+               {[handsShuffling, zodiacChart, sageBundle].map((img, i) => (
+                  <div key={i} className="group cursor-pointer">
+                     <div className="overflow-hidden mb-6 h-64 relative">
+                        <img src={img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <div className="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
+                           Aug 12
+                        </div>
+                     </div>
+                     <h3 className="text-xl font-serif mb-2 group-hover:text-primary transition-colors">Understanding the Retrograde Season</h3>
+                     <p className="text-xs text-muted-foreground uppercase tracking-widest border-b border-transparent group-hover:border-primary inline-block pb-1">Read More</p>
+                  </div>
+               ))}
+            </div>
+         </div>
+      </section>
+   );
 };
 
 const Footer = () => {
   return (
-    <footer className="bg-[#1a1a1a] text-white py-20 border-t border-white/5">
-      <div className="container mx-auto px-6 grid md:grid-cols-4 gap-12">
-        <div className="md:col-span-2">
-           <h3 className="text-2xl font-serif mb-6">Cosmic Clarity Await</h3>
-           <p className="text-gray-400 max-w-sm mb-8">
-             Unlocking the mysteries of the universe, one star at a time. Join us on a journey of self-discovery and enlightenment.
-           </p>
-           <div className="flex gap-4">
-             <Button size="icon" variant="ghost" className="hover:text-primary hover:bg-white/5"><Facebook className="w-5 h-5"/></Button>
-             <Button size="icon" variant="ghost" className="hover:text-primary hover:bg-white/5"><Instagram className="w-5 h-5"/></Button>
-             <Button size="icon" variant="ghost" className="hover:text-primary hover:bg-white/5"><Twitter className="w-5 h-5"/></Button>
-           </div>
-        </div>
-        
-        <div>
-          <h4 className="text-sm font-bold tracking-widest uppercase mb-6 text-primary">Services</h4>
-          <ul className="space-y-4 text-gray-400 text-sm">
-            <li className="hover:text-white cursor-pointer transition-colors">Tarot Reading</li>
-            <li className="hover:text-white cursor-pointer transition-colors">Crystal Healing</li>
-            <li className="hover:text-white cursor-pointer transition-colors">Palm Reading</li>
-            <li className="hover:text-white cursor-pointer transition-colors">Astrology Charts</li>
-          </ul>
-        </div>
-        
-        <div>
-          <h4 className="text-sm font-bold tracking-widest uppercase mb-6 text-primary">Contact</h4>
-          <ul className="space-y-4 text-gray-400 text-sm">
-            <li className="flex items-center gap-2"><Mail className="w-4 h-4"/> hello@astrology.com</li>
-            <li>123 Mystic Avenue, NY</li>
-            <li>+1 (555) 123-4567</li>
-          </ul>
-        </div>
-      </div>
-      <div className="container mx-auto px-6 mt-16 pt-8 border-t border-white/5 text-center text-gray-500 text-xs tracking-widest">
-        © 2024 ASTROLOGY THEME. ALL RIGHTS RESERVED.
+    <footer className="bg-[#111111] text-white pt-24 pb-8">
+      <div className="container mx-auto px-6">
+         {/* Top Grid */}
+         <div className="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-20">
+            <div className="md:col-span-4">
+               <div className="text-3xl font-serif font-bold tracking-widest text-white mb-8">
+                 TAROT.
+               </div>
+               <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">About Us</h3>
+               <p className="text-gray-400 text-sm leading-loose max-w-sm">
+                  We are dedicated to helping you find clarity and purpose through the ancient arts of astrology and tarot.
+               </p>
+            </div>
+            
+            <div className="md:col-span-2 md:col-start-7">
+               <h4 className="text-sm font-bold tracking-[0.2em] uppercase mb-8 text-white">Menu</h4>
+               <ul className="space-y-4 text-gray-400 text-sm">
+                  <li className="hover:text-primary transition-colors cursor-pointer">Home</li>
+                  <li className="hover:text-primary transition-colors cursor-pointer">About</li>
+                  <li className="hover:text-primary transition-colors cursor-pointer">Services</li>
+                  <li className="hover:text-primary transition-colors cursor-pointer">Shop</li>
+               </ul>
+            </div>
+            
+            <div className="md:col-span-4">
+               <h4 className="text-sm font-bold tracking-[0.2em] uppercase mb-8 text-white">Newsletter</h4>
+               <div className="flex border-b border-white/20 pb-4">
+                  <input className="bg-transparent border-none outline-none text-white w-full placeholder:text-gray-600 font-serif italic" placeholder="Enter your email" />
+                  <button className="text-xs font-bold uppercase tracking-widest hover:text-primary">Send</button>
+               </div>
+            </div>
+         </div>
+         
+         {/* Bottom Bar */}
+         <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-600">
+            <div>© 2024 Astrology Theme</div>
+            <div className="flex gap-6 mt-4 md:mt-0">
+               <span>Facebook</span>
+               <span>Instagram</span>
+               <span>Twitter</span>
+            </div>
+         </div>
       </div>
     </footer>
   );
@@ -311,7 +547,7 @@ const Footer = () => {
 
 export default function Home() {
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-background min-h-screen selection:bg-primary/20">
       <Navbar />
       <Hero />
       <ServicesIntro />
@@ -319,7 +555,12 @@ export default function Home() {
       <TarotFanSection />
       <ParallaxSection />
       <ContactSection />
-      <BottomBanner />
+      <GuidedByStarsSection />
+      <DiscoverPathSection />
+      <CosmicClaritySection />
+      <PricingTableSection />
+      <CrystalGridSection />
+      <BlogSection />
       <Footer />
     </div>
   );
