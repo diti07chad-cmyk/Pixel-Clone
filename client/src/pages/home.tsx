@@ -17,6 +17,8 @@ import sageBundle from "@assets/generated_images/sage_bundle_and_crystals.png";
 import blackCrystal from "@assets/generated_images/black_tourmaline_crystal_isolated.png";
 import blueCrystalHands from "@assets/generated_images/hands_holding_blue_crystal_top_down.png";
 import sunburst from "@assets/generated_images/faint_sunburst_line_art.png";
+import lineArtTarot from "@assets/generated_images/fan_of_beige_tarot_cards_with_geometric_charts.png";
+import fullMoon from "@assets/generated_images/detailed_full_moon_isolated.png";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -233,17 +235,26 @@ const TarotFanSection = () => {
   return (
     <section className="py-40 relative flex flex-col items-center justify-center text-center overflow-hidden bg-white">
       {/* Giant Watermark Text */}
-      <h2 className="text-[12rem] md:text-[16rem] leading-none font-serif text-[#F5F5F0] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none z-0 select-none">
+      <h2 className="text-[12rem] md:text-[18rem] leading-none font-serif text-[#F2EFE9] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none z-0 select-none tracking-tight">
         Card Reading
       </h2>
       
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-16">
-           <img src={tarotFan} alt="Tarot Cards" className="mx-auto w-full max-w-4xl drop-shadow-xl" />
+      <div className="container mx-auto px-6 relative z-10 flex flex-col items-center">
+        <div className="relative mb-16">
+           {/* Tarot Fan - using the geometric line art style */}
+           <img src={lineArtTarot} alt="Tarot Cards" className="mx-auto w-full max-w-3xl mix-blend-multiply opacity-90" />
+           
+           {/* Moon Overlay - Centered at the bottom */}
+           <div className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-48 h-48 md:w-56 md:h-56 rounded-full shadow-2xl overflow-hidden bg-black">
+              <img src={fullMoon} alt="Full Moon" className="w-full h-full object-cover scale-110" />
+           </div>
         </div>
         
-        <p className="max-w-xl mx-auto text-lg font-serif italic text-gray-500 tracking-wide">
-          "Your stars are not just in the sky, they are within you <br/> waiting to guide your journey."
+        {/* Extra spacing for the moon which hangs below the cards */}
+        <div className="h-12 w-full"></div>
+        
+        <p className="max-w-xl mx-auto text-2xl font-serif text-[#1a1a1a] tracking-wide leading-relaxed">
+          Your stars are not just in the sky, they are within you <br/> waiting to guide your journey.
         </p>
       </div>
     </section>
