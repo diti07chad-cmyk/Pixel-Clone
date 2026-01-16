@@ -548,23 +548,6 @@ const GuidedByStarsSection = () => {
    );
 };
 
-
-const DiscoverPathSection = () => {
-   return (
-      <section
-         className="h-[60vh] relative flex items-center justify-center bg-fixed bg-cover bg-center"
-         style={{ backgroundImage: `url(${forestPath})` }}
-      >
-         <div className="absolute inset-0 bg-black/20" />
-         <div className="relative z-10 text-white text-center">
-            <h2 className="text-5xl md:text-7xl font-serif italic tracking-wide">
-               Discover Your Path
-            </h2>
-         </div>
-      </section>
-   );
-};
-
 const CosmicClaritySection = () => {
    return (
       <section className="py-24 bg-white">
@@ -589,7 +572,7 @@ const CosmicClaritySection = () => {
                   <div className="md:col-span-5 space-y-12 pl-8">
                      <div className="flex items-baseline gap-6 border-b border-gray-100 pb-8">
                         <span className="text-5xl font-serif text-gray-900">
-                           + 15
+                           5+
                         </span>
                         <div className="text-xs uppercase tracking-widest text-muted-foreground">
                            Years of <br /> Experience
@@ -745,7 +728,7 @@ const Footer = () => {
             <div className="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-20">
                <div className="md:col-span-4">
                   <div className="text-3xl font-serif font-bold tracking-widest text-white mb-8">
-                     TAROT.
+                     Divine Guidance
                   </div>
                   <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">
                      About Us
@@ -794,7 +777,7 @@ const Footer = () => {
 
             {/* Bottom Bar */}
             <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-600">
-               <div>© 2024 Astrology Theme</div>
+               <div>© 2024 Divine Guidance</div>
                <div className="flex gap-6 mt-4 md:mt-0">
                   <span>Facebook</span>
                   <span>Instagram</span>
@@ -817,7 +800,7 @@ export default function Home() {
          <ParallaxSection />
          <ContactSection />
          <GuidedByStarsSection />
-         <DiscoverPathSection />
+         {/* <DiscoverPathSection /> */}
          <CosmicClaritySection />
          <PricingTableSection />
          <CrystalGridSection />
