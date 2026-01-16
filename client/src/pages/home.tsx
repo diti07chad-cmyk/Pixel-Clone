@@ -178,7 +178,7 @@ const ServicesIntro = () => {
                      <span className="italic text-primary font-[Playfair_Display]">
                         Restore Balance
                      </span>{" "}
-                     <br />& Well Being
+                     <br />& Well Being By Priyanka Choudhary
                   </h2>
                   <div className="mt-6 flex justify-center">
                      <div className="w-12 h-8 relative">
@@ -497,7 +497,7 @@ const GuidedByStarsSection = () => {
                      About Us
                   </h3>
                   <h2 className="text-5xl font-serif mb-6">
-                     Expert Fortune <br /> Telling
+                     Expert Fortune <br /> Telling With Priyanka Choudhary
                   </h2>
                   <p className="text-muted-foreground text-sm leading-loose max-w-md">
                      Connect with the universe's energy. Our experienced guides
@@ -725,63 +725,85 @@ const Footer = () => {
       <footer className="bg-[#111111] text-white pt-24 pb-8">
          <div className="container mx-auto px-6">
             {/* Top Grid */}
-            <div className="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-20">
-               <div className="md:col-span-4">
-                  <div className="text-3xl font-serif font-bold tracking-widest text-white mb-8">
+            <div className="grid md:grid-cols-3 gap-16 border-b border-white/10 pb-20">
+               {/* About */}
+               <div>
+                  <div className="text-3xl font-serif font-bold tracking-widest mb-8 bg-gradient-to-r from-[#d4af37] to-purple-400 bg-clip-text text-transparent">
                      Divine Guidance
                   </div>
-                  <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">
+
+                  <h3 className="text-sm font-bold tracking-[0.25em] uppercase text-gray-500 mb-6">
                      About Us
                   </h3>
+
                   <p className="text-gray-400 text-sm leading-loose max-w-sm">
                      We are dedicated to helping you find clarity and purpose
                      through the ancient arts of astrology and tarot.
                   </p>
                </div>
 
-               <div className="md:col-span-2 md:col-start-7">
-                  <h4 className="text-sm font-bold tracking-[0.2em] uppercase mb-8 text-white">
+               {/* Menu */}
+               <div>
+                  <h4 className="text-sm font-bold tracking-[0.25em] uppercase mb-8 text-white">
                      Menu
                   </h4>
+
                   <ul className="space-y-4 text-gray-400 text-sm">
-                     <li className="hover:text-primary transition-colors cursor-pointer">
-                        Home
-                     </li>
-                     <li className="hover:text-primary transition-colors cursor-pointer">
-                        About
-                     </li>
-                     <li className="hover:text-primary transition-colors cursor-pointer">
-                        Services
-                     </li>
-                     <li className="hover:text-primary transition-colors cursor-pointer">
-                        Shop
-                     </li>
+                     {["Home", "About", "Services", "Shop"].map((item) => (
+                        <li
+                           key={item}
+                           className="w-fit cursor-pointer transition-all hover:text-[#d4af37]
+                    after:block after:h-[1px] after:w-0 after:bg-[#d4af37]
+                    hover:after:w-full after:transition-all"
+                        >
+                           {item}
+                        </li>
+                     ))}
                   </ul>
                </div>
 
-               <div className="md:col-span-4">
-                  <h4 className="text-sm font-bold tracking-[0.2em] uppercase mb-8 text-white">
-                     Newsletter
-                  </h4>
-                  <div className="flex border-b border-white/20 pb-4">
-                     <input
-                        className="bg-transparent border-none outline-none text-white w-full placeholder:text-gray-600 font-serif italic"
-                        placeholder="Enter your email"
-                     />
-                     <button className="text-xs font-bold uppercase tracking-widest hover:text-primary">
-                        Send
-                     </button>
-                  </div>
+               {/* Contact */}
+               <div>
+                  <h3 className="text-lg font-serif font-bold mb-8">
+                     Contact Us
+                  </h3>
+
+                  <ul className="space-y-5 text-sm text-white/70">
+                     <li className="flex items-start gap-4">
+                        <span className="text-[#d4af37]">📍</span>
+                        <span>
+                           New York City Township, Indore, Morod,
+                           <br />
+                           Madhya Pradesh 452012
+                        </span>
+                     </li>
+
+                     <li className="flex items-center gap-4 hover:text-white transition-colors">
+                        <span className="text-[#d4af37]">📞</span>
+                        <span>+91 88399 95868</span>
+                     </li>
+
+                     <li className="flex items-center gap-4 hover:text-white transition-colors">
+                        <span className="text-[#d4af37]">✉️</span>
+                        <span>contact@divineguidance.com</span>
+                     </li>
+                  </ul>
                </div>
             </div>
 
             {/* Bottom Bar */}
-            <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-600">
-               <div>© 2024 Divine Guidance</div>
-               <div className="flex gap-6 mt-4 md:mt-0">
-                  <span>Facebook</span>
-                  <span>Instagram</span>
-                  <span>Twitter</span>
+            <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-[11px] uppercase tracking-widest text-gray-600">
+               <div>© 2024 Divine Guidance · Priyanka Choudhary</div>
+
+               <div className="flex gap-8 mt-4 md:mt-0">
+                  {["Facebook", "Instagram", "Twitter"].map((social) => (
+                     <span
+                        key={social}
+                        className="cursor-pointer hover:text-[#d4af37] transition-colors"
+                     >
+                        {social}
+                     </span>
+                  ))}
                </div>
             </div>
          </div>
