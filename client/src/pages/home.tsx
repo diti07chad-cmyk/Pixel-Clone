@@ -361,16 +361,23 @@ const ParallaxSection = () => {
    const y = useTransform(scrollY, [1000, 3000], [0, -200]);
 
    return (
-      <section className="relative h-[80vh] flex items-center overflow-hidden">
+      <section className="relative h-[80vh] overflow-hidden">
+         {/* Background Image – extra height for parallax */}
          <motion.div
-            style={{ y, backgroundImage: `url(${zodiacWheelBg})` }}
-            className="absolute inset-0 bg-cover bg-center z-0 scale-110"
+            style={{
+               y,
+               backgroundImage: `url(${zodiacWheelBg})`,
+            }}
+            className="absolute top-24 left-0 w-full h-[120%] bg-cover bg-center bg-no-repeat z-0"
          />
+
+         {/* Overlay */}
          <div className="absolute inset-0 bg-black/40 z-0" />
 
-         <div className="container mx-auto px-6 relative z-10 text-white">
+         {/* Content */}
+         <div className="container mx-auto px-6 relative z-10 text-white h-full flex flex-col justify-center">
             <h2 className="text-6xl md:text-8xl font-serif mb-8 max-w-4xl leading-tight">
-               Navigate Your <br />{" "}
+               Navigate Your <br />
                <span className="italic font-light">Destiny</span>
             </h2>
 
@@ -398,14 +405,14 @@ const ContactSection = () => {
                {/* Left Form Card */}
                <div className="bg-[#F9F7F2] p-12 relative">
                   {/* Decorative small image pinned */}
-                  <div className="absolute -top-6 -left-6 w-24 h-32 bg-white p-2 shadow-sm rotate-[-6deg] z-10">
+                  {/* <div className="absolute -top-6 -left-6 w-24 h-32 bg-white p-2 shadow-sm rotate-[-6deg] z-10">
                      <img
                         src={zodiacChart}
                         className="w-full h-full object-cover grayscale"
                      />
-                  </div>
+                  </div> */}
 
-                  <h3 className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground mb-6 uppercase">
+                  <h3 className=" text-md font-bold tracking-[0.2em] text-gray-900 mb-6 uppercase">
                      Subscription
                   </h3>
                   <h2 className="text-4xl font-serif mb-2">
@@ -433,7 +440,7 @@ const ContactSection = () => {
                </div>
 
                {/* Right Horoscope List */}
-               <div className="pt-8">
+               <div className="pt-4">
                   <div className="flex justify-between items-end mb-12">
                      <h2 className="text-4xl font-serif leading-tight">
                         Discover your Destiny <br /> with{" "}
@@ -482,11 +489,11 @@ const ContactSection = () => {
 
 const GuidedByStarsSection = () => {
    return (
-      <section className="py-24 bg-white text-center">
+      <section className="py-4 bg-white text-center">
          <div className="container mx-auto px-6 mb-16">
             <div className="grid md:grid-cols-2 gap-12 items-center">
                <div className="text-left">
-                  <h3 className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">
+                  <h3 className="text-md font-bold tracking-[0.2em] text-gray-900 mb-4 uppercase">
                      About Us
                   </h3>
                   <h2 className="text-5xl font-serif mb-6">
@@ -540,6 +547,7 @@ const GuidedByStarsSection = () => {
       </section>
    );
 };
+
 
 const DiscoverPathSection = () => {
    return (
