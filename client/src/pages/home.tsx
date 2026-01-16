@@ -15,6 +15,7 @@ import {
    Play,
 } from "lucide-react";
 import { Link } from "wouter";
+import Navbar from "@/components/layout/Navbar";
 
 // Assets
 import heroBg from "@assets/generated_images/top_down_mystic_table_with_hand_holding_card.png";
@@ -45,52 +46,6 @@ import {
    AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const Navbar = () => {
-   const [scrolled, setScrolled] = useState(false);
-
-   useEffect(() => {
-      const handleScroll = () => setScrolled(window.scrollY > 50);
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-   }, []);
-
-   return (
-      <nav
-         className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-2" : "bg-transparent py-2"}`}
-      >
-         <div className="container mx-auto px-6 flex items-center justify-between">
-            <div className="text-3xl font-serif font-bold tracking-widest text-primary-foreground mix-blend-difference z-20">
-               Divine Guidance
-            </div>
-
-            <div className="hidden md:flex items-center gap-10 font-medium text-sm tracking-[0.15em] uppercase text-primary-foreground mix-blend-difference z-20">
-               <a href="#" className="hover:text-primary transition-colors">
-                  Home
-               </a>
-               <a href="#" className="hover:text-primary transition-colors">
-                  Pages
-               </a>
-               <a href="#" className="hover:text-primary transition-colors">
-                  Blog
-               </a>
-               <a href="#" className="hover:text-primary transition-colors">
-                  Shop
-               </a>
-               <a href="#" className="hover:text-primary transition-colors">
-                  Contact
-               </a>
-            </div>
-
-            <Button
-               variant="outline"
-               className="hidden md:flex rounded-full px-8 py-6 border-primary text-primary hover:bg-primary hover:text-white transition-all text-xs tracking-widest font-bold z-20 uppercase bg-transparent"
-            >
-               Book Now
-            </Button>
-         </div>
-      </nav>
-   );
-};
 
 const Hero = () => {
    return (
