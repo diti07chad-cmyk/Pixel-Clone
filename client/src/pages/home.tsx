@@ -14,7 +14,9 @@ import crystalGrid from "@assets/generated_images/crystals_on_geometry_grid_clot
 import handsShuffling from "@assets/generated_images/close_up_hands_shuffling_tarot_cards.png";
 import zodiacChart from "@assets/generated_images/zodiac_chart_and_candle.png";
 import sageBundle from "@assets/generated_images/sage_bundle_and_crystals.png";
-
+import blackCrystal from "@assets/generated_images/black_tourmaline_crystal_isolated.png";
+import blueCrystalHands from "@assets/generated_images/hands_holding_blue_crystal_top_down.png";
+import sunburst from "@assets/generated_images/faint_sunburst_line_art.png";
 
 // UI Components
 import { Button } from "@/components/ui/button";
@@ -149,56 +151,76 @@ const ServicesIntro = () => {
 
 const FeatureSection = () => {
   return (
-    <section className="py-24 bg-[#FCFBF9] overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section className="py-24 bg-[#FCFBF9] overflow-hidden relative">
+      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-20 pointer-events-none -translate-x-1/4">
+         <img src={sunburst} className="w-full h-full object-contain mix-blend-multiply" />
+      </div>
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid md:grid-cols-2 gap-20 items-center">
           {/* Text Content */}
           <motion.div 
-             initial={{ opacity: 0, y: 30 }}
-             whileInView={{ opacity: 1, y: 0 }}
+             initial={{ opacity: 0, x: -50 }}
+             whileInView={{ opacity: 1, x: 0 }}
              transition={{ duration: 0.8 }}
-             className="relative z-10"
+             className="relative z-10 pl-8"
           >
-             <div className="flex items-center gap-4 mb-6">
-                <span className="uppercase text-[10px] tracking-[0.2em] font-bold text-muted-foreground">True Destiny</span>
-             </div>
+             <h3 className="font-serif italic text-lg text-muted-foreground mb-4">Tarot Reading</h3>
              
-             <h2 className="text-5xl md:text-6xl font-serif leading-[1.1] mb-8">
+             <h2 className="text-6xl md:text-7xl font-serif leading-[1.1] mb-8 text-[#1a1a1a]">
                Sparkling Guided <br/>
-               <span className="italic font-light text-muted-foreground/80">By the Stars</span>
+               By the Stars
              </h2>
              
-             <p className="text-muted-foreground leading-loose text-sm mb-10 max-w-md">
-               Our celestial guidance system helps you navigate the complex tapestry of life. 
-               Whether you seek love, career advice, or spiritual growth.
+             <p className="text-muted-foreground leading-loose text-sm mb-12 max-w-md tracking-wide">
+               Discover solutions to dilemmas, gain perspective on life transitions, and harness the power of ancient wisdom to shape your future. I interpret the unique positions of the planets at the moment of your birth to uncover your innate strengths.
              </p>
              
-             <Button variant="link" className="p-0 h-auto text-primary font-serif italic text-lg hover:no-underline group">
-               Read More <MoveRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-2" />
+             <Button 
+                variant="outline" 
+                className="rounded-none border-dashed border border-gray-400 text-gray-800 px-10 py-6 h-auto tracking-widest text-xs font-bold uppercase hover:bg-transparent hover:border-gray-800 transition-all bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:translate-y-[2px]"
+             >
+               Start Now
              </Button>
           </motion.div>
           
           {/* Image Composition */}
           <div className="relative">
+             {/* Main Image */}
              <div className="relative z-0">
-               <img src={fortuneTeller} alt="Fortune Teller" className="w-full h-[600px] object-cover grayscale-[20%]" />
+               <img src={fortuneTeller} alt="Fortune Teller" className="w-full h-[600px] object-cover grayscale-[10%]" />
              </div>
              
-             {/* White Box Overlay */}
-             <div className="absolute -bottom-16 -left-16 bg-white p-10 max-w-xs shadow-none border border-gray-100 z-10 hidden md:block">
-                <h4 className="font-serif text-2xl mb-4 italic">Crystal Ball</h4>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-                  Gaze into the future with our master seeress.
+             {/* Testimonial Box */}
+             <div className="absolute bottom-16 -left-20 bg-white p-10 max-w-sm border-2 border-dashed border-gray-200 z-10 hidden md:block shadow-sm">
+                <p className="text-muted-foreground leading-relaxed mb-6 font-serif text-center text-lg italic">
+                  "My tarot reading was incredibly accurate and gave me the guidance I needed."
                 </p>
-                <div className="flex gap-2">
-                  <div className="w-10 h-10 bg-gray-100 rounded-full" />
-                   <div className="w-10 h-10 bg-gray-100 rounded-full" />
+                <div className="text-center">
+                   <h4 className="font-serif text-xl mb-1 text-[#1a1a1a]">Michael Anderson</h4>
+                   <p className="text-xs text-muted-foreground uppercase tracking-widest">Miami</p>
+                   
+                   <div className="flex justify-center gap-2 mt-4">
+                      <div className="w-1.5 h-1.5 rounded-full bg-gray-200"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-black"></div>
+                   </div>
                 </div>
              </div>
              
-             {/* Small arc image */}
-             <div className="absolute top-10 -right-10 w-48 h-64 overflow-hidden rounded-t-full border-4 border-white shadow-xl hidden md:block">
-                <img src={handsShuffling} className="w-full h-full object-cover" />
+             {/* Floating 56+ Insights */}
+             <div className="absolute -top-10 -right-10 z-10 hidden md:block text-center bg-white/80 backdrop-blur-sm p-6 rounded-full shadow-sm">
+                <div className="text-5xl font-serif text-[#1a1a1a]">56+</div>
+                <div className="text-xs font-serif text-muted-foreground mt-1">Mystical Insights</div>
+             </div>
+
+             {/* Floating Black Crystal */}
+             <div className="absolute top-32 -right-16 w-32 h-32 hidden md:block animate-float">
+                <img src={blackCrystal} className="w-full h-full object-contain drop-shadow-xl" />
+             </div>
+             
+             {/* Bottom Right Arched Image */}
+             <div className="absolute -bottom-10 -right-10 w-48 h-64 overflow-hidden rounded-t-full border-4 border-white shadow-xl hidden md:block bg-gray-100">
+                <img src={blueCrystalHands} className="w-full h-full object-cover" />
              </div>
           </div>
         </div>
